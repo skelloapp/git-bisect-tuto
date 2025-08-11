@@ -1,11 +1,12 @@
 import type { WeatherData } from './types';
+import { error } from './utils';
 
 const getLocationData = async (city: string): Promise<{ latitude: number; longitude: number; country: string }> => {
   const url = `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=en&format=json`;
   const response = await fetch(url);
   const data = await response.json();
   if(!data.results || data.results.length === 0) {
-    console.error(`\x1b[41m No results found for city: ${city} \x1b[0m`);
+    error(`No results found for city: ${city}`);
     process.exit(1);
   }
   const { latitude, longitude, country } = data.results[0];

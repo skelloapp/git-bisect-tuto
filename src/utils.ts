@@ -34,3 +34,7 @@ export const displayWeatherData = (data: WeatherDataSuccess): void => {
   });
   console.table(table);
 };
+
+export const error = (message: string): void => {
+  console.error(`\x1b[41m ${message} \x1b[0m`);
+};
