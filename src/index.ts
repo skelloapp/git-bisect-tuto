@@ -18,7 +18,7 @@ const main = async () => {
  ▀▀▀▀▀▀▀▀▀▀▀  ▀    ▀  ▀▀▀▀▀▀▀▀▀▀▀  ▀▀▀▀▀▀▀▀▀▀▀  ▀▀▀▀▀▀▀▀▀▀▀  ▀▀▀▀▀▀▀▀▀▀▀                         
 \x1b[0m
   `);
-  const city = getArgValue('city');
+  const city = 'Marseille';
   if (!city) {
     error('Please provide a correct city using --city=<cityName>');
     process.exit(1);
